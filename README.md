@@ -3,7 +3,7 @@
 > **Engineering Scalable, Production-Grade Digital Experiences with Modern Full-Stack Technologies**  
 > 🚀 React.js | Next.js | Node.js | Angular 21 | TypeScript | WebGL/OGL | Scalable Cloud Systems
 
------------------------------------------
+----------------------------------------------------
 
 ## 🌌 PORTFOLIO OVERVIEW
 
