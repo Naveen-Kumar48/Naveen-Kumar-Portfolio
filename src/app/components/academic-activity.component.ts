@@ -1,4 +1,4 @@
-import { Component, AfterViewInit, ElementRef, ViewChild, inject, PLATFORM_ID, ChangeDetectionStrategy } from '@angular/core';
+import { Component, AfterViewInit, OnDestroy, ElementRef, ViewChild, inject, PLATFORM_ID, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { ACADEMIC_ACTIVITIES } from '../data/portfolio.data';
@@ -12,7 +12,7 @@ import { MagneticDirective } from '../directives/magnetic.directive';
   imports: [CommonModule, MatIconModule, MagneticDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section id="academic" class="py-32 bg-[var(--bg-primary)] border-t border-[var(--glass-border)] transition-colors duration-500 relative overflow-hidden">
+    <section #academicSection id="academic" class="py-32 bg-[var(--bg-primary)] border-t border-[var(--glass-border)] transition-colors duration-500 relative overflow-hidden">
       <!-- Sparkle Elements -->
       <div class="absolute top-1/4 left-1/4 w-1 h-1 bg-emerald-400 rounded-full opacity-0 animate-sparkle"></div>
       <div class="absolute top-1/2 right-1/3 w-1 h-1 bg-cyan-400 rounded-full opacity-0 animate-sparkle" style="animation-delay: 1s"></div>
@@ -33,7 +33,7 @@ import { MagneticDirective } from '../directives/magnetic.directive';
 
         <div #grid class="space-y-12">
           @for (activity of activities; track activity.id) {
-            <article class="liquid-glass p-8 md:p-12 rounded-[3rem] border border-[var(--glass-border)] hover:border-emerald-500/40 transition-colors duration-500 hover:shadow-[0_20px_40px_rgba(16,185,129,0.15)] group relative overflow-hidden opacity-0 translate-y-12">
+            <article class="liquid-glass p-8 md:p-12 rounded-[3rem] border border-[var(--glass-border)] hover:border-emerald-500/40 transition-colors duration-500 hover:shadow-[0_20px_40px_rgba(16,185,129,0.15)] group relative overflow-hidden">
               <div class="absolute inset-0 bg-gradient-to-br from-emerald-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
               
               <div class="flex flex-col lg:flex-row lg:items-start gap-10 relative z-10">
@@ -81,30 +81,45 @@ import { MagneticDirective } from '../directives/magnetic.directive';
     :host { display: block; }
   `]
 })
-export class AcademicActivityComponent implements AfterViewInit {
+export class AcademicActivityComponent implements AfterViewInit, OnDestroy {
   activities = ACADEMIC_ACTIVITIES;
+  @ViewChild('academicSection') academicSectionRef!: ElementRef;
   @ViewChild('grid') gridRef!: ElementRef;
 
   private platformId = inject(PLATFORM_ID);
+  private gsapCtx: gsap.Context | null = null;
 
   ngAfterViewInit() {
     if (isPlatformBrowser(this.platformId)) {
-      // Kinetic Entrance Reveal
-      const children = Array.from(this.gridRef.nativeElement.children) as HTMLElement[];
-      children.forEach((child) => {
-        gsap.to(child, {
-          scrollTrigger: {
-            trigger: child,
-            start: 'top 85%',
-            toggleActions: 'play none none reverse'
-          },
-          opacity: 1,
-          y: 0,
-          duration: 0.5,
-          ease: 'back.out(1.2)',
-          clearProps: 'transform'
+      gsap.registerPlugin(ScrollTrigger);
+
+      this.gsapCtx = gsap.context(() => {
+        const children = Array.from(this.gridRef.nativeElement.children) as HTMLElement[];
+        children.forEach((child) => {
+          gsap.fromTo(
+            child,
+            { opacity: 0, y: 28 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.65,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: child,
+                start: 'top 88%',
+                once: true
+              }
+            }
+          );
         });
-      });
+      }, this.academicSectionRef.nativeElement);
+
+      requestAnimationFrame(() => ScrollTrigger.refresh());
     }
+  }
+
+  ngOnDestroy() {
+    this.gsapCtx?.revert();
   }
 }

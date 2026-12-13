@@ -72,7 +72,6 @@ export class OffPageSeoService {
         'https://twitter.com/naveenkumar_dev'
       ],
       'email': 'kumarnaveen897941@gmail.com',
-      'telephone': '+918979413404',
       'address': {
         '@type': 'PostalAddress',
         'addressLocality': 'New Delhi',
@@ -111,7 +110,6 @@ export class OffPageSeoService {
       ],
       'contactPoint': {
         '@type': 'ContactPoint',
-        'telephone': '+918979413404',
         'contactType': 'Customer Service',
         'email': 'kumarnaveen897941@gmail.com'
       },

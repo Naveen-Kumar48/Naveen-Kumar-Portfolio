@@ -1,4 +1,4 @@
-import { Component, ElementRef, ViewChild, AfterViewInit, inject, PLATFORM_ID, ViewChildren, QueryList, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ElementRef, ViewChild, AfterViewInit, OnDestroy, inject, PLATFORM_ID, ViewChildren, QueryList, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTooltipModule } from '@angular/material/tooltip';
@@ -12,7 +12,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
   imports: [CommonModule, MatIconModule, MatTooltipModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section id="skills" class="py-32 bg-[var(--bg-primary)] relative overflow-hidden transition-colors duration-500">
+    <section #skillsSection id="skills" class="py-32 bg-[var(--bg-primary)] relative overflow-hidden transition-colors duration-500">
       <!-- Sparkle Elements -->
       <div class="absolute top-1/4 left-20 w-1 h-1 bg-emerald-400 rounded-full opacity-0 animate-sparkle"></div>
       <div class="absolute top-1/2 right-1/4 w-1 h-1 bg-cyan-400 rounded-full opacity-0 animate-sparkle" style="animation-delay: 1s"></div>
@@ -38,7 +38,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
         <div #grid class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 items-start">
           @for (category of categories; track category) {
-            <div class="liquid-glass border border-[var(--glass-border)] rounded-[2.5rem] p-10 transition-colors duration-500 hover:border-emerald-500/40 group/card transform translate-y-8 opacity-0">
+            <div class="liquid-glass border border-[var(--glass-border)] rounded-[2.5rem] p-10 transition-colors duration-500 hover:border-emerald-500/40 group/card">
               <h3 class="text-2xl font-black mb-10 capitalize flex items-center gap-4 text-[var(--text-primary)] tracking-tighter italic">
                 <div class="p-3 rounded-2xl bg-[var(--bg-secondary)] text-emerald-500 group-hover/card:bg-emerald-500 group-hover/card:text-zinc-950 transition-all duration-700 shadow-xl">
                   <mat-icon class="block scale-110">{{ getCategoryIcon(category) }}</mat-icon>
@@ -92,14 +92,16 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
     :host { display: block; }
   `]
 })
-export class SkillsComponent implements AfterViewInit {
+export class SkillsComponent implements AfterViewInit, OnDestroy {
   skills = SKILLS;
   categories = ['languages', 'frontend', 'backend', 'database', 'tools'] as const;
 
+  @ViewChild('skillsSection') skillsSectionRef!: ElementRef;
   @ViewChild('grid') gridRef!: ElementRef;
   @ViewChildren('skillBar') skillBars!: QueryList<ElementRef>;
 
   private platformId = inject(PLATFORM_ID);
+  private gsapCtx: gsap.Context | null = null;
 
   getSkillsByCategory(category: string) {
     return this.skills.filter(s => s.category === category);
@@ -118,38 +120,54 @@ export class SkillsComponent implements AfterViewInit {
 
   ngAfterViewInit() {
     if (isPlatformBrowser(this.platformId)) {
-      // Recursive Kinetic Entrance
-      const children = Array.from(this.gridRef.nativeElement.children) as HTMLElement[];
-      children.forEach((child) => {
-        gsap.to(child, {
-          scrollTrigger: {
-            trigger: child,
-            start: 'top 85%',
-            toggleActions: 'play none none reverse'
-          },
-          opacity: 1,
-          y: 0,
-          duration: 0.5,
-          ease: 'back.out(1.2)',
-          clearProps: 'transform'
-        });
-      });
+      gsap.registerPlugin(ScrollTrigger);
 
-      // Synchronized Power Bars
-      this.skillBars.forEach((bar, index) => {
-        const width = bar.nativeElement.getAttribute('data-width');
-        gsap.to(bar.nativeElement, {
-          scrollTrigger: {
-            trigger: bar.nativeElement,
-            start: 'top 95%',
-            toggleActions: 'play none none reverse'
-          },
-          width: width + '%',
-          duration: 1,
-          delay: (index % 5) * 0.05,
-          ease: 'power4.inOut'
+      this.gsapCtx = gsap.context(() => {
+        const children = Array.from(this.gridRef.nativeElement.children) as HTMLElement[];
+        gsap.fromTo(
+          children,
+          { opacity: 0, y: 28 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.65,
+            stagger: 0.08,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: this.gridRef.nativeElement,
+              start: 'top 88%',
+              once: true
+            }
+          }
+        );
+
+        // Synchronized Power Bars
+        this.skillBars.forEach((bar, index) => {
+          const width = bar.nativeElement.getAttribute('data-width');
+          gsap.fromTo(
+            bar.nativeElement,
+            { width: '0%' },
+            {
+              width: width + '%',
+              duration: 0.9,
+              delay: (index % 5) * 0.04,
+              ease: 'power3.out',
+              scrollTrigger: {
+                trigger: bar.nativeElement,
+                start: 'top 92%',
+                once: true
+              }
+            }
+          );
         });
-      });
+      }, this.skillsSectionRef.nativeElement);
+
+      requestAnimationFrame(() => ScrollTrigger.refresh());
     }
+  }
+
+  ngOnDestroy() {
+    this.gsapCtx?.revert();
   }
 }

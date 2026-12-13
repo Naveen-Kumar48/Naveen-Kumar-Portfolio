@@ -137,7 +137,25 @@ export class HomePageComponent implements OnInit {
         // Project Types
         'MERN stack web app India', 'e-commerce developer India',
         'SaaS platform developer India', 'REST API developer India',
-        'backend developer India', 'frontend developer India'
+        'backend developer India', 'frontend developer India',
+        // SEO, GEO & AEO Specialization
+        'GEO optimization developer India', 'Generative Engine Optimization specialist',
+        'AEO Answer Engine Optimization developer', 'technical SEO web developer Delhi NCR',
+        'Core Web Vitals optimization expert', 'Schema.org JSON-LD developer',
+        'Next.js SEO specialist India', 'AI search optimization developer',
+        // High-Intent SaaS, MVP & AI Integration
+        'MVP developer for startups India', 'custom SaaS MVP developer',
+        'Stripe payment integration developer', 'JWT RBAC authentication developer',
+        'AI chatbot developer India', 'RAG AI application developer',
+        'Gemini API developer India', 'ChatGPT API integration developer',
+        'admin dashboard developer React',
+        // Expanded Delhi NCR & Global Remote
+        'web developer Faridabad', 'web developer Ghaziabad',
+        'web developer Greater Noida', 'React developer Gurugram',
+        'MERN developer Noida', 'MERN developer Gurugram',
+        'full stack developer Faridabad', 'remote React developer for US startups',
+        'remote MERN developer for UK startups', 'hire Indian full stack developer remote',
+        'contract full stack engineer India', 'dedicated Next.js developer India'
       ].join(', ')
     });
 
@@ -153,7 +171,6 @@ export class HomePageComponent implements OnInit {
           'image': 'https://naveenweb.site/og-image.png',
           'description': description,
           'email': 'kumarnaveen897941@gmail.com',
-          'telephone': '+918979413404',
           'address': {
             '@type': 'PostalAddress',
             'addressLocality': 'New Delhi',
@@ -173,7 +190,11 @@ export class HomePageComponent implements OnInit {
             'Next.js Developer India', 'AI Web Developer India',
             'MERN Stack Developer Delhi', 'Web Application Development',
             'Web Developer in Delhi', 'Hire MERN Developer India', 'Custom Web Development',
-            'GraphQL API', 'Gemini API Integration', 'OpenAI API Integration', 'SEO Friendly Web Apps'
+            'GraphQL API', 'Gemini API Integration', 'OpenAI API Integration', 'SEO Friendly Web Apps',
+            'Generative Engine Optimization (GEO)', 'Answer Engine Optimization (AEO)', 'Technical SEO',
+            'Core Web Vitals Optimization', 'Schema.org JSON-LD', 'WebMCP', 'SaaS MVP Development',
+            'Stripe Payment Integration', 'JWT Authentication', 'Role-Based Access Control (RBAC)',
+            'RAG AI Systems', 'AI Chatbot Development', 'Next.js App Router', 'Server-Side Rendering (SSR)'
           ]
         },
         {
@@ -208,7 +229,6 @@ export class HomePageComponent implements OnInit {
           'name': 'Naveen Kumar - Full Stack Web Development Services',
           'url': 'https://naveenweb.site/',
           'image': 'https://naveenweb.site/og-image.png',
-          'telephone': '+918979413404',
           'email': 'kumarnaveen897941@gmail.com',
           'priceRange': '$$',
           'currenciesAccepted': 'INR, USD, EUR',
@@ -217,10 +237,27 @@ export class HomePageComponent implements OnInit {
             { '@type': 'City', 'name': 'New Delhi' },
             { '@type': 'City', 'name': 'Noida' },
             { '@type': 'City', 'name': 'Gurgaon' },
+            { '@type': 'City', 'name': 'Gurugram' },
+            { '@type': 'City', 'name': 'Faridabad' },
+            { '@type': 'City', 'name': 'Ghaziabad' },
+            { '@type': 'City', 'name': 'Greater Noida' },
             { '@type': 'Country', 'name': 'India' },
             { '@type': 'Country', 'name': 'United States' },
-            { '@type': 'Country', 'name': 'United Kingdom' }
+            { '@type': 'Country', 'name': 'United Kingdom' },
+            { '@type': 'Country', 'name': 'Canada' },
+            { '@type': 'Country', 'name': 'Australia' }
           ],
+          'hasOfferCatalog': {
+            '@type': 'OfferCatalog',
+            'name': 'Full Stack, AI SaaS & SEO/GEO/AEO Engineering Services',
+            'itemListElement': [
+              { '@type': 'Offer', 'itemOffered': { '@type': 'Service', 'name': 'MERN Stack & Full Stack Web Application Development' } },
+              { '@type': 'Offer', 'itemOffered': { '@type': 'Service', 'name': 'React.js & Next.js SSR/SSG Frontend Engineering' } },
+              { '@type': 'Offer', 'itemOffered': { '@type': 'Service', 'name': 'AI SaaS MVP, RAG Chatbot & Gemini/OpenAI API Integration' } },
+              { '@type': 'Offer', 'itemOffered': { '@type': 'Service', 'name': 'Technical SEO, Generative Engine Optimization (GEO) & Answer Engine Optimization (AEO)' } },
+              { '@type': 'Offer', 'itemOffered': { '@type': 'Service', 'name': 'E-Commerce, Stripe Payments & Secure REST API Architecture' } }
+            ]
+          },
           'address': {
             '@type': 'PostalAddress',
             'addressLocality': 'New Delhi',
@@ -256,14 +293,6 @@ export class HomePageComponent implements OnInit {
             },
             {
               '@type': 'Question',
-              'name': 'Can I hire Naveen Kumar for freelance projects or full-time roles?',
-              'acceptedAnswer': {
-                '@type': 'Answer',
-                'text': 'Yes. Naveen is actively open to freelance web development projects, full-time engineering roles, and technical consulting. He works with startup founders, digital agencies, and global enterprises remotely or on-site in Delhi NCR.'
-              }
-            },
-            {
-              '@type': 'Question',
               'name': 'What AI-powered SaaS applications has Naveen Kumar engineered?',
               'acceptedAnswer': {
                 '@type': 'Answer',
@@ -283,7 +312,15 @@ export class HomePageComponent implements OnInit {
               'name': 'How can I contact Naveen Kumar to discuss a project?',
               'acceptedAnswer': {
                 '@type': 'Answer',
-                'text': 'You can reach Naveen via email at kumarnaveen897941@gmail.com, connect on LinkedIn at linkedin.com/in/naveen-kumar-dev, call +91 8979413404, or submit an inquiry through the interactive contact portal on this website.'
+                'text': 'You can reach Naveen via email at kumarnaveen897941@gmail.com, connect on LinkedIn at linkedin.com/in/naveen-kumar-dev, or submit an inquiry through the interactive contact portal on this website.'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': 'What is Naveen Kumar\'s expertise in SEO, GEO, and AEO for web applications?',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': 'Naveen engineers web applications for triple search visibility: traditional Technical SEO (semantic HTML5, Core Web Vitals 95+, canonical URLs, XML sitemaps, IndexNow), Generative Engine Optimization / GEO (llms.txt, llms-full.txt, rich entity knowledge graphs for ChatGPT, Gemini, Claude, and Perplexity), and Answer Engine Optimization / AEO (structured FAQPage and SoftwareApplication JSON-LD for Google AI Overviews and featured snippets).'
               }
             }
           ]

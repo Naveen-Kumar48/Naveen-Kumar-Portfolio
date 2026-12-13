@@ -12,7 +12,7 @@ import { MagneticDirective } from '../directives/magnetic.directive';
   imports: [CommonModule, MatIconModule, MagneticDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section id="projects" class="py-32 relative overflow-hidden bg-[var(--bg-primary)]">
+    <section #projectsSection id="projects" class="py-32 relative overflow-hidden bg-[var(--bg-primary)]">
       <!-- Sparkle Elements -->
       <div class="absolute top-20 left-1/4 w-1 h-1 bg-emerald-400 rounded-full opacity-0 animate-sparkle"></div>
       <div class="absolute top-1/3 right-1/3 w-1 h-1 bg-cyan-400 rounded-full opacity-0 animate-sparkle" style="animation-delay: 1s"></div>
@@ -24,21 +24,21 @@ import { MagneticDirective } from '../directives/magnetic.directive';
       <div class="max-w-7xl mx-auto px-6 relative z-10">
         <header class="flex flex-col lg:flex-row justify-between items-end mb-20 gap-8">
           <div class="max-w-2xl">
-            <div class="flex items-center gap-3 mb-6 reveal-y opacity-0">
+            <div class="flex items-center gap-3 mb-6 reveal-y">
               <span class="w-16 h-[2px] bg-gradient-to-r from-emerald-500 to-cyan-500 shadow-[0_0_10px_rgba(16,185,129,0.5)]"></span>
               <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-500 to-cyan-500 font-mono text-[11px] uppercase tracking-[0.5em] font-black italic">Curated Architectures</span>
             </div>
-            <h2 class="text-5xl lg:text-7xl font-black mb-6 tracking-tighter leading-none reveal-y opacity-0">
+            <h2 class="text-5xl lg:text-7xl font-black mb-6 tracking-tighter leading-none reveal-y">
                Featured MERN Stack <br>
                <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-cyan-400 to-emerald-500 animate-shimmer drop-shadow-lg" style="filter: drop-shadow(0 0 20px rgba(16,185,129,0.4));">Portfolio Projects</span>
             </h2>
-            <p class="text-zinc-500 text-lg md:text-xl font-medium reveal-y opacity-0 p-4 rounded-lg bg-gradient-to-r from-emerald-500/5 to-cyan-500/5 border border-emerald-500/20">
+            <p class="text-zinc-500 text-lg md:text-xl font-medium reveal-y p-4 rounded-lg bg-gradient-to-r from-emerald-500/5 to-cyan-500/5 border border-emerald-500/20">
                 Explore my portfolio of custom MERN stack applications. See case studies of scalable SaaS platforms, e-commerce sites, and React.js web apps I've built.
             </p>
           </div>
           
           <!-- Liquid Filter Chips -->
-          <nav class="flex flex-wrap gap-3 p-1 rounded-2xl bg-gradient-to-r from-emerald-500/10 to-cyan-500/10 border-2 border-emerald-500/30 reveal-y opacity-0 backdrop-blur-sm" aria-label="Project Categories">
+          <nav class="flex flex-wrap gap-3 p-1 rounded-2xl bg-gradient-to-r from-emerald-500/10 to-cyan-500/10 border-2 border-emerald-500/30 reveal-y backdrop-blur-sm" aria-label="Project Categories">
             @for (cat of categories; track cat) {
               <button (click)="activeCategory.set(cat)"
                       appMagnetic
@@ -199,7 +199,6 @@ import { MagneticDirective } from '../directives/magnetic.directive';
   `,
   styles: [`
     :host { display: block; }
-    .reveal-y { transform: translateY(40px); }
     
     /* Mobile-specific project card styles */
     @media (max-width: 768px) {
@@ -269,20 +268,24 @@ export class ProjectsComponent implements AfterViewInit, OnDestroy {
     return this.projects.filter(p => p.category === cat);
   });
 
+  @ViewChild('projectsSection') projectsSectionRef!: ElementRef;
   @ViewChild('grid') gridRef!: ElementRef;
 
   private platformId = inject(PLATFORM_ID);
   private animationTimeout: ReturnType<typeof setTimeout> | null = null;
+  private gsapCtx: gsap.Context | null = null;
+  private hasInitialized = false;
 
   constructor() {
     if (isPlatformBrowser(this.platformId)) {
       effect(() => {
         const _ = this.filteredProjects();
+        if (!this.hasInitialized) return;
         // Debounce animation to prevent janky filter changes
         if (this.animationTimeout) {
           clearTimeout(this.animationTimeout);
         }
-        this.animationTimeout = setTimeout(() => this.animateGrid(), 200);
+        this.animationTimeout = setTimeout(() => this.animateGrid(), 80);
       });
     }
   }
@@ -291,51 +294,79 @@ export class ProjectsComponent implements AfterViewInit, OnDestroy {
     if (this.animationTimeout) {
       clearTimeout(this.animationTimeout);
     }
+    this.gsapCtx?.revert();
   }
 
   ngAfterViewInit() {
     if (isPlatformBrowser(this.platformId)) {
       this.initAnimations();
+      this.hasInitialized = true;
     }
   }
 
   private initAnimations() {
-    gsap.to('.reveal-y', {
-      opacity: 1,
-      y: 0,
-      duration: 0.8,
-      stagger: 0.1,
-      ease: 'expo.out',
-      scrollTrigger: {
-        trigger: '#projects',
-        start: 'top 85%'
-      }
-    });
+    gsap.registerPlugin(ScrollTrigger);
 
-    this.animateGrid();
+    this.gsapCtx = gsap.context(() => {
+      gsap.fromTo(
+        '.reveal-y',
+        { opacity: 0, y: 28 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.75,
+          stagger: 0.08,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: this.projectsSectionRef.nativeElement,
+            start: 'top 88%',
+            once: true
+          }
+        }
+      );
+
+      if (this.gridRef?.nativeElement) {
+        const cards = Array.from(this.gridRef.nativeElement.children);
+        gsap.fromTo(
+          cards,
+          { opacity: 0, y: 24, scale: 0.98 },
+          {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            duration: 0.7,
+            stagger: 0.08,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: this.gridRef.nativeElement,
+              start: 'top 88%',
+              once: true
+            }
+          }
+        );
+      }
+    }, this.projectsSectionRef.nativeElement);
+
+    requestAnimationFrame(() => ScrollTrigger.refresh());
   }
 
   animateGrid() {
     if (!this.gridRef?.nativeElement || !isPlatformBrowser(this.platformId)) return;
 
-    const isSmallScreen = window.innerWidth < 1024;
     const cards = Array.from(this.gridRef.nativeElement.children);
-
-    // Simpler animation for mobile
-    const startX = isSmallScreen ? 0 : (i: number) => (i % 2 === 0 ? -20 : 20);
-    const startY = isSmallScreen ? 10 : 20;
-    const duration = isSmallScreen ? 0.6 : 0.8;
-
-    gsap.fromTo(cards,
-      { opacity: 0, scale: 0.98, x: startX, y: startY },
+    gsap.fromTo(
+      cards,
+      { opacity: 0, scale: 0.98, y: 18 },
       {
         opacity: 1,
         scale: 1,
-        x: 0,
         y: 0,
-        duration: duration,
+        duration: 0.55,
         stagger: 0.05,
         ease: 'power3.out',
+        clearProps: 'transform,opacity',
         overwrite: 'auto'
       }
     );

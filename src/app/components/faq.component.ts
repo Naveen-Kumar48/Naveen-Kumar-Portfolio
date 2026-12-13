@@ -122,12 +122,6 @@ export class FaqComponent {
       answer: 'His core stack includes React.js, Next.js (App Router, SSR), Angular (v21+), TypeScript, Node.js, Express.js, MongoDB (Mongoose), and Tailwind CSS. He enforces strict TypeScript typing, REST/GraphQL APIs, JWT authentication with RBAC, sub-100ms UI responsiveness, and Google GenAI (Gemini) SDK integrations.'
     },
     {
-      id: 'hire-freelance',
-      category: 'Engagement & Hiring',
-      question: 'Can I hire Naveen Kumar for freelance projects or full-time roles?',
-      answer: 'Yes. Naveen is actively open to freelance web development projects, full-time engineering roles, and technical consulting. He works with startup founders, digital agencies, and global enterprises remotely or on-site in Delhi NCR.'
-    },
-    {
       id: 'ai-projects',
       category: 'AI & SaaS Applications',
       question: 'What AI-powered SaaS applications has Naveen Kumar engineered?',
@@ -143,7 +137,13 @@ export class FaqComponent {
       id: 'contact-method',
       category: 'Contact & Communication',
       question: 'How can I contact Naveen Kumar to discuss a project?',
-      answer: 'You can reach Naveen via email at kumarnaveen897941@gmail.com, connect on LinkedIn at linkedin.com/in/naveen-kumar-dev, call +91 8979413404, or submit an inquiry through the interactive contact portal on this website.'
+      answer: 'You can reach Naveen via email at kumarnaveen897941@gmail.com, connect on LinkedIn at linkedin.com/in/naveen-kumar-dev, or submit an inquiry through the interactive contact portal on this website.'
+    },
+    {
+      id: 'seo-geo-aeo',
+      category: 'SEO, GEO & AEO',
+      question: 'What is Naveen Kumar\'s expertise in SEO, GEO, and AEO for web applications?',
+      answer: 'Naveen engineers web applications for triple search visibility: traditional Technical SEO (semantic HTML5, Core Web Vitals 95+, canonical URLs, XML sitemaps, IndexNow), Generative Engine Optimization / GEO (llms.txt, llms-full.txt, rich entity knowledge graphs for ChatGPT, Gemini, Claude, and Perplexity), and Answer Engine Optimization / AEO (structured FAQPage and SoftwareApplication JSON-LD for Google AI Overviews and featured snippets).'
     }
   ];
 

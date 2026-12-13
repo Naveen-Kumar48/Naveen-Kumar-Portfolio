@@ -2,7 +2,7 @@ import { Component, ElementRef, ViewChild, AfterViewInit, inject, PLATFORM_ID, O
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { gsap } from 'gsap';
-// import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 @Component({
   selector: 'app-about',
@@ -10,7 +10,7 @@ import { gsap } from 'gsap';
   imports: [CommonModule, MatIconModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section id="about" class="py-32 relative overflow-hidden transition-colors duration-500 bg-[var(--bg-primary)]">
+    <section #aboutSection id="about" class="py-32 relative overflow-hidden transition-colors duration-500 bg-[var(--bg-primary)]">
       <!-- High-Fidelity Glows -->
       <div class="absolute top-0 right-0 w-[600px] h-[600px] rounded-full -z-10 translate-x-1/2 -translate-y-1/2 animate-pulse" style="background: radial-gradient(closest-side, rgba(16,185,129,0.20), transparent);"></div>
       <div class="absolute bottom-0 left-0 w-[500px] h-[500px] rounded-full -z-10 -translate-x-1/2 translate-y-1/2 animate-pulse" style="animation-duration: 5s; background: radial-gradient(closest-side, rgba(6,182,212,0.15), transparent);"></div>
@@ -24,7 +24,7 @@ import { gsap } from 'gsap';
       <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-20 items-center relative">
         
         <!-- Interactive Visual Core -->
-        <div #imageSide class="relative order-2 lg:order-1 opacity-0 group perspective-1000">
+        <div #imageSide class="relative order-2 lg:order-1 group perspective-1000">
           <div #tiltContainer class="relative z-10 transition-shadow duration-700 ease-out" style="transform-style: preserve-3d">
             <div class="rounded-3xl overflow-hidden border-2 border-emerald-500/40 shadow-[0_0_60px_rgba(16,185,129,0.3)] relative transition-all duration-1000 hover:shadow-[0_0_80px_rgba(16,185,129,0.5)] bg-gradient-to-br from-emerald-500/5 to-cyan-500/5">
               <img src="/about_tech.webp" alt="Naveen Kumar - Freelance MERN Stack Developer and React.js Expert" width="800" height="1200" loading="lazy" decoding="async" class="w-full h-[400px] md:h-[500px] lg:h-[600px] object-cover transition-all duration-[2s] ease-out">
@@ -47,7 +47,7 @@ import { gsap } from 'gsap';
         </div>
 
         <!-- Narrative Content -->
-        <div #textSide class="order-1 lg:order-2 opacity-0 translate-x-12">
+        <div #textSide class="order-1 lg:order-2">
           <div class="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-gradient-to-r from-emerald-500/20 to-cyan-500/20 border-2 border-emerald-500/50 mb-8 backdrop-blur-sm hover:border-emerald-400 transition-all duration-500 shadow-lg">
             <span class="w-2 h-2 rounded-full bg-gradient-to-r from-emerald-400 to-cyan-400 animate-pulse shadow-lg"></span>
             <span class="text-[10px] font-black bg-gradient-to-r from-emerald-500 to-cyan-500 bg-clip-text text-transparent uppercase tracking-[0.3em]">Architectural Narrative</span>
@@ -82,8 +82,8 @@ import { gsap } from 'gsap';
                <p class="text-[10px] text-[var(--text-secondary)] uppercase tracking-[0.5em] font-black italic relative z-10">System Uptime</p>
             </div>
           </div>
-          <p class="text-[var(--text-secondary)] text-xl font-medium leading-relaxed max-w-2xl mt-12 transform translate-y-8 opacity-0 transition-all duration-1000 group-hover:translate-y-0 group-hover:opacity-100 p-6 rounded-xl bg-gradient-to-r from-emerald-500/10 to-cyan-500/10 border border-emerald-500/30 hover:border-emerald-400 hover:text-[var(--text-primary)]">
-            I am a <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400 font-black">Freelance Web Developer India</span> specializing in the MERN ecosystem. My mission is to bridge the gap between complex engineering and human-centric design. I build digital experiences that are not just functional, but emotionally resonant.
+          <p class="text-[var(--text-secondary)] text-xl font-medium leading-relaxed max-w-2xl mt-12 transition-colors duration-500 p-6 rounded-xl bg-gradient-to-r from-emerald-500/10 to-cyan-500/10 border border-emerald-500/30 hover:border-emerald-400 hover:text-[var(--text-primary)]">
+            I am currently working as a <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400 font-black">Full Stack Developer at Diginature</span>, specializing in the MERN ecosystem. My mission is to bridge the gap between complex engineering and human-centric design, building digital experiences that are not just functional, but emotionally resonant.
           </p>
           <div class="mt-8 p-4 bg-gradient-to-r from-emerald-500/20 to-cyan-500/20 rounded-xl border-2 border-emerald-500/50 text-center backdrop-blur-sm hover:border-emerald-400 hover:shadow-[0_0_30px_rgba(16,185,129,0.3)] transition-all duration-500">
             <p class="text-[var(--text-primary)] text-sm md:text-base font-bold tracking-wider uppercase">
@@ -100,6 +100,7 @@ import { gsap } from 'gsap';
   `]
 })
 export class AboutComponent implements AfterViewInit, OnDestroy {
+  @ViewChild('aboutSection') aboutSectionRef!: ElementRef;
   @ViewChild('imageSide') imageRef!: ElementRef;
   @ViewChild('tiltContainer') tiltContainer!: ElementRef;
   @ViewChild('textSide') textRef!: ElementRef;
@@ -108,37 +109,44 @@ export class AboutComponent implements AfterViewInit, OnDestroy {
   private ngZone = inject(NgZone);
   private mouseMoveListener: any;
   private mouseLeaveListener: any;
+  private gsapCtx: gsap.Context | null = null;
 
   ngAfterViewInit() {
     if (isPlatformBrowser(this.platformId)) {
-      // Tame Entrance Reveal (Optimized for persistence)
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: this.imageRef.nativeElement,
-          start: 'top 90%',
-          once: true // Only animate once for a smoother experience
-        }
-      });
+      gsap.registerPlugin(ScrollTrigger);
+      const isDesktop = window.innerWidth >= 1024;
 
-      tl.fromTo(this.imageRef.nativeElement,
-        { opacity: 0, scale: 0.98, y: 20 },
-        { opacity: 1, scale: 1, y: 0, duration: 0.8, ease: 'power2.out' }
-      )
-        .to(this.textRef.nativeElement, {
-          opacity: 1,
-          x: 0,
-          duration: 0.8,
-          ease: 'power2.out'
-        }, '-=0.4');
+      this.gsapCtx = gsap.context(() => {
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: this.aboutSectionRef.nativeElement,
+            start: 'top 85%',
+            once: true
+          }
+        });
 
-      // Tame Floating Physics
-      gsap.to(this.tiltContainer.nativeElement, {
-        y: -5,
-        duration: 4,
-        repeat: -1,
-        yoyo: true,
-        ease: 'sine.inOut'
-      });
+        tl.fromTo(
+          this.imageRef.nativeElement,
+          { opacity: 0, scale: 0.97, y: 24 },
+          { opacity: 1, scale: 1, y: 0, duration: 0.75, ease: 'power3.out', clearProps: 'transform,opacity' }
+        ).fromTo(
+          this.textRef.nativeElement,
+          { opacity: 0, x: isDesktop ? 28 : 0, y: isDesktop ? 0 : 24 },
+          { opacity: 1, x: 0, y: 0, duration: 0.75, ease: 'power3.out', clearProps: 'transform,opacity' },
+          '-=0.45'
+        );
+
+        // Tame Floating Physics
+        gsap.to(this.tiltContainer.nativeElement, {
+          y: -5,
+          duration: 4,
+          repeat: -1,
+          yoyo: true,
+          ease: 'sine.inOut'
+        });
+      }, this.aboutSectionRef.nativeElement);
+
+      requestAnimationFrame(() => ScrollTrigger.refresh());
 
       // Subtle Interactive Tilt
       this.mouseMoveListener = (e: MouseEvent) => {
@@ -173,6 +181,7 @@ export class AboutComponent implements AfterViewInit, OnDestroy {
 
   ngOnDestroy() {
     if (isPlatformBrowser(this.platformId)) {
+      this.gsapCtx?.revert();
       if (this.mouseMoveListener) {
         this.imageRef.nativeElement?.removeEventListener('mousemove', this.mouseMoveListener);
       }

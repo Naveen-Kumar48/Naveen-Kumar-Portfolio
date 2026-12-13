@@ -11,7 +11,10 @@ const landingCopy = {
     keywordList: [
       'web developer in Delhi', 'freelance web developer Delhi NCR', 'website developer Delhi', 'SEO-friendly website',
       'hire web developer Delhi NCR', 'best web developer Delhi', 'web design Delhi NCR', 'affordable web developer Delhi',
-      'web development agency Delhi', 'freelance website developer Delhi', 'custom website developer Delhi'
+      'web development agency Delhi', 'freelance website developer Delhi', 'custom website developer Delhi',
+      'technical SEO web developer Delhi', 'GEO AEO website developer India', 'Core Web Vitals expert Delhi NCR',
+      'web developer Noida', 'web developer Gurugram', 'web developer Faridabad', 'web developer Ghaziabad',
+      'startup website developer Delhi NCR', 'business website developer India'
     ],
     services: ['Lead-focused business websites', 'SEO-ready landing pages', 'Performance audits and fixes', 'Conversion copy support'],
     benefits: ['Local-intent pages designed for Delhi NCR searches.', 'Clean technical SEO with canonicals, schema, and metadata.', 'Fast delivery for startups, freelancers, and small businesses.'],
@@ -30,7 +33,9 @@ const landingCopy = {
     keywordList: [
       'full stack developer in Delhi', 'hire full stack developer Delhi NCR', 'MERN stack developer Delhi', 'React developer Delhi',
       'full stack engineer Delhi', 'hire MERN developer India', 'full stack web developer Delhi NCR', 'senior full stack developer Delhi',
-      'full stack developer Noida', 'full stack developer Gurgaon'
+      'full stack developer Noida', 'full stack developer Gurgaon', 'full stack developer Gurugram', 'full stack developer Faridabad',
+      'SaaS MVP developer India', 'AI full stack developer Delhi NCR', 'TypeScript full stack engineer India',
+      'remote full stack developer India', 'Node.js React full stack developer Delhi'
     ],
     services: ['Frontend and backend development', 'REST API design and integration', 'SEO-aware information architecture', 'Deployment and maintenance'],
     benefits: ['One developer for end-to-end execution.', 'Built for speed, usability, and search.', 'Practical communication with clear scope and milestones.'],
@@ -49,7 +54,9 @@ const landingCopy = {
     keywordList: [
       'mern stack developer delhi', 'MERN developer Delhi NCR', 'hire MERN stack developer', 'React Node developer',
       'MERN developer for hire India', 'full stack MERN developer Delhi NCR', 'MongoDB Express React Node developer',
-      'MERN stack web application Delhi', 'best MERN developer Delhi'
+      'MERN stack web application Delhi', 'best MERN developer Delhi', 'MERN developer Noida', 'MERN developer Gurugram',
+      'MERN SaaS developer India', 'MERN e-commerce developer India', 'Stripe MERN integration developer',
+      'JWT RBAC Node.js developer India', 'AI MERN stack developer India'
     ],
     services: ['MERN app builds', 'Authentication and dashboards', 'Admin panels and APIs', 'SEO-friendly content structure'],
     benefits: ['Ideal for SaaS, dashboards, and business apps.', 'Engineering plus SEO from the first build.', 'Flexible for freelance and part-time delivery.'],
@@ -68,7 +75,9 @@ const landingCopy = {
     keywordList: [
       'react developer in Delhi', 'hire React developer Delhi NCR', 'frontend developer Delhi', 'React landing page developer',
       'Next.js developer Delhi', 'React.js expert Delhi NCR', 'freelance React developer Delhi', 'React developer Noida',
-      'React developer Gurgaon', 'best React developer India'
+      'React developer Gurgaon', 'React developer Gurugram', 'best React developer India', 'Next.js SSR SEO developer India',
+      'Tailwind CSS React developer India', 'TypeScript React developer Delhi NCR', 'remote React developer India',
+      'React dashboard developer India', 'GSAP interactive React developer'
     ],
     services: ['Component-driven frontend builds', 'SEO-friendly landing pages', 'Responsive UI systems', 'Conversion-focused redesigns'],
     benefits: ['Great for startups, agencies, and founder-led teams.', 'Strong focus on UX, performance, and mobile first.', 'Content and metadata are aligned with search intent.'],

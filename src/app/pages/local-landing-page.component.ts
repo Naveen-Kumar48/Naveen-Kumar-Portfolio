@@ -126,7 +126,6 @@ export class LocalLandingPageComponent implements OnInit {
           'jobTitle': 'Full Stack Developer',
           'image': 'https://naveenweb.site/og-image.png',
           'description': this.copy.description,
-          'telephone': '+918979413404',
           'email': 'kumarnaveen897941@gmail.com',
           'address': {
             '@type': 'PostalAddress',

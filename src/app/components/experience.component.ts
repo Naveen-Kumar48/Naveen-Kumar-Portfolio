@@ -1,9 +1,9 @@
-import { Component, ElementRef, ViewChild, AfterViewInit, inject, PLATFORM_ID, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ElementRef, ViewChild, AfterViewInit, OnDestroy, inject, PLATFORM_ID, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { EXPERIENCE } from '../data/portfolio.data';
 import { gsap } from 'gsap';
-// import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { MagneticDirective } from '../directives/magnetic.directive';
 import { AsciiRippleComponent } from './ascii-ripple.component';
 
@@ -13,7 +13,7 @@ import { AsciiRippleComponent } from './ascii-ripple.component';
   imports: [CommonModule, MatIconModule, MagneticDirective, AsciiRippleComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section id="experience" class="py-32 bg-[var(--bg-primary)] border-t border-[var(--glass-border)] transition-colors duration-500 relative overflow-hidden">
+    <section #experienceSection id="experience" class="py-32 bg-[var(--bg-primary)] border-t border-[var(--glass-border)] transition-colors duration-500 relative overflow-hidden">
       <!-- Interactive ASCII Ripple Canvas Layer -->
       <app-ascii-ripple class="absolute inset-0 w-full h-full pointer-events-none z-0 opacity-40 dark:opacity-35"></app-ascii-ripple>
 
@@ -45,7 +45,7 @@ import { AsciiRippleComponent } from './ascii-ripple.component';
         <div #timeline class="relative space-y-20 before:content-[''] before:absolute before:inset-0 before:ml-5 md:before:ml-[50%] before:-translate-x-px md:before:translate-x-0 before:h-full before:w-1 before:bg-gradient-to-b before:from-emerald-500/50 before:via-emerald-400/20 before:to-transparent">
           
           @for (exp of experience; track exp.id; let i = $index) {
-            <div [class]="'relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group opacity-0 translate-y-12 ' + (i % 2 === 0 ? 'md:flex-row' : '')">
+            <div [class]="'relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group ' + (i % 2 === 0 ? 'md:flex-row' : '')">
               
               <!-- Icon Matrix -->
               <div 
@@ -55,7 +55,7 @@ import { AsciiRippleComponent } from './ascii-ripple.component';
               </div>
 
               <!-- Content Card - Ultra Polish -->
-              <div [class]="'ml-20 md:ml-0 w-full md:w-[42%] liquid-glass p-8 md:p-10 rounded-[2.5rem] border border-[var(--glass-border)] hover:border-emerald-500/50 transition-all duration-300 shadow-[0_20px_50px_rgba(0,0,0,0.1)] group-hover:shadow-[0_40px_80px_rgba(16,185,129,0.15)] ' + (i % 2 === 0 ? 'md:mr-auto' : 'md:ml-auto')">>
+              <div [class]="'ml-20 md:ml-0 w-full md:w-[42%] liquid-glass p-8 md:p-10 rounded-[2.5rem] border border-[var(--glass-border)] hover:border-emerald-500/50 transition-all duration-300 shadow-[0_20px_50px_rgba(0,0,0,0.1)] group-hover:shadow-[0_40px_80px_rgba(16,185,129,0.15)] ' + (i % 2 === 0 ? 'md:mr-auto' : 'md:ml-auto')">
                 <header class="flex justify-between items-start mb-6">
                     <span class="px-4 py-1.5 bg-emerald-500/10 text-emerald-400 text-[10px] font-black italic rounded-xl border border-emerald-500/20 uppercase tracking-widest shadow-sm">
                       {{ exp.period }}
@@ -88,29 +88,45 @@ import { AsciiRippleComponent } from './ascii-ripple.component';
     :host { display: block; }
   `]
 })
-export class ExperienceComponent implements AfterViewInit {
+export class ExperienceComponent implements AfterViewInit, OnDestroy {
   experience = EXPERIENCE;
+  @ViewChild('experienceSection') experienceSectionRef!: ElementRef;
   @ViewChild('timeline') timelineRef!: ElementRef;
 
   private platformId = inject(PLATFORM_ID);
+  private gsapCtx: gsap.Context | null = null;
 
   ngAfterViewInit() {
     if (isPlatformBrowser(this.platformId)) {
-      // Optimized Scroll Reveal - Faster Animation
-      const children = Array.from(this.timelineRef.nativeElement.children) as HTMLElement[];
-      children.forEach((child) => {
-        gsap.to(child, {
-          scrollTrigger: {
-            trigger: child,
-            start: 'top 80%',
-            toggleActions: 'play none none none'
-          },
-          opacity: 1,
-          y: 0,
-          duration: 0.5,
-          ease: 'power2.out'
+      gsap.registerPlugin(ScrollTrigger);
+
+      this.gsapCtx = gsap.context(() => {
+        const children = Array.from(this.timelineRef.nativeElement.children) as HTMLElement[];
+        children.forEach((child) => {
+          gsap.fromTo(
+            child,
+            { opacity: 0, y: 28 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.65,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: child,
+                start: 'top 88%',
+                once: true
+              }
+            }
+          );
         });
-      });
+      }, this.experienceSectionRef.nativeElement);
+
+      requestAnimationFrame(() => ScrollTrigger.refresh());
     }
+  }
+
+  ngOnDestroy() {
+    this.gsapCtx?.revert();
   }
 }

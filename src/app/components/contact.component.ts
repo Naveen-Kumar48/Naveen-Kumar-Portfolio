@@ -15,7 +15,7 @@ import { NgHcaptchaModule } from 'ng-hcaptcha';
   imports: [CommonModule, ReactiveFormsModule, MatIconModule, MagneticDirective, NgHcaptchaModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section id="contact" class="py-20 md:py-32 relative overflow-hidden transition-colors duration-500">
+    <section #contactSection id="contact" class="py-20 md:py-32 relative overflow-hidden transition-colors duration-500">
       <!-- Sparkle Elements -->
       <div class="absolute top-1/4 left-1/4 w-1 h-1 bg-emerald-400 rounded-full opacity-0 animate-sparkle"></div>
       <div class="absolute top-1/2 right-1/3 w-1 h-1 bg-cyan-400 rounded-full opacity-0 animate-sparkle" style="animation-delay: 1.5s"></div>
@@ -28,7 +28,7 @@ import { NgHcaptchaModule } from 'ng-hcaptcha';
       <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-start">
         
         <!-- Interactive Information Sidebar -->
-        <div #infoSide class="opacity-0 lg:-translate-x-12">
+        <div #infoSide>
           <div class="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-gradient-to-r from-emerald-500/20 to-cyan-500/20 border-2 border-emerald-500/50 mb-6 md:mb-8 backdrop-blur-sm hover:border-emerald-400 transition-all duration-500 shadow-lg">
             <mat-icon class="text-emerald-500 text-sm">connect_without_contact</mat-icon>
             <span class="text-[10px] font-black bg-gradient-to-r from-emerald-500 to-cyan-500 bg-clip-text text-transparent uppercase tracking-[0.4em]">Protocol: Direct Sync</span>
@@ -56,16 +56,6 @@ import { NgHcaptchaModule } from 'ng-hcaptcha';
 
             <div appMagnetic class="group flex items-center gap-4 md:gap-6 cursor-none">
               <div class="w-12 h-12 md:w-16 md:h-16 liquid-glass rounded-xl md:rounded-2xl flex items-center justify-center border border-[var(--glass-border)] text-emerald-400 group-hover:scale-110 group-hover:bg-emerald-500 group-hover:text-zinc-950 transition-all duration-700 shadow-xl">
-                <mat-icon class="scale-110 md:scale-125">dialpad</mat-icon>
-              </div>
-              <div>
-                <p class="text-[9px] md:text-[10px] text-[var(--text-secondary)] uppercase tracking-[0.3em] font-black italic mb-0.5 md:mb-1">Voice Frequency</p>
-                <a href="tel:+918979413404" class="text-lg sm:text-xl md:text-2xl font-black hover:text-emerald-400 transition-colors text-[var(--text-primary)] tracking-tight md:tracking-tighter">+91 8979413404</a>
-              </div>
-            </div>
-
-            <div appMagnetic class="group flex items-center gap-4 md:gap-6 cursor-none">
-              <div class="w-12 h-12 md:w-16 md:h-16 liquid-glass rounded-xl md:rounded-2xl flex items-center justify-center border border-[var(--glass-border)] text-emerald-400 group-hover:scale-110 group-hover:bg-emerald-500 group-hover:text-zinc-950 transition-all duration-700 shadow-xl">
                 <mat-icon class="scale-110 md:scale-125">share_location</mat-icon>
               </div>
               <div>
@@ -81,7 +71,7 @@ import { NgHcaptchaModule } from 'ng-hcaptcha';
               toolname="send_inquiry"
               tooldescription="Send a direct contact inquiry or hire request to Naveen Kumar with sender name, email, phone, and project narrative"
               toolautosubmit
-              class="liquid-glass p-5 sm:p-8 md:p-12 rounded-2xl md:rounded-[3.5rem] border border-[var(--glass-border)] shadow-2xl relative z-10 pointer-events-auto transition-all duration-1000 group/form lg:translate-x-12">
+              class="liquid-glass p-5 sm:p-8 md:p-12 rounded-2xl md:rounded-[3.5rem] border border-[var(--glass-border)] shadow-2xl relative z-10 pointer-events-auto group/form">
           <div class="space-y-6 md:space-y-8 relative">
             <!-- Quantum Success State -->
             <div *ngIf="submitted" 
@@ -192,6 +182,7 @@ export class ContactComponent implements AfterViewInit, OnDestroy {
   private cdr = inject(ChangeDetectorRef);
   private toastr = inject(ToastrService);
 
+  @ViewChild('contactSection') contactSectionRef!: ElementRef;
   @ViewChild('infoSide') infoSide!: ElementRef;
   @ViewChild('formSide') formRef!: ElementRef;
 
@@ -202,7 +193,7 @@ export class ContactComponent implements AfterViewInit, OnDestroy {
     message: ['', Validators.required]
   });
 
-  displayedTitle = signal('');
+  displayedTitle = signal("Let's work together");
   isSubmitting = false;
   submitted = false;
   submitError = false;
@@ -210,6 +201,7 @@ export class ContactComponent implements AfterViewInit, OnDestroy {
   captchaResponse: string | null = null;
 
   private typingInterval: any;
+  private gsapCtx: gsap.Context | null = null;
 
   ngAfterViewInit() {
     if (isPlatformBrowser(this.platformId)) {
@@ -278,26 +270,60 @@ export class ContactComponent implements AfterViewInit, OnDestroy {
 
   private initAnimations() {
     gsap.registerPlugin(ScrollTrigger);
-    // Precise Multi-Line Typewriter Reset
     const fullTitle = "Let's work together";
-    
-    if (this.infoSide) {
-      ScrollTrigger.create({
-        trigger: this.infoSide.nativeElement,
-        start: 'top 85%',
-        onEnter: () => this.startTyping(fullTitle)
-      });
+    const isDesktop = window.innerWidth >= 1024;
 
-      gsap.to(this.infoSide.nativeElement, {
-        opacity: 1, x: 0, duration: 0.8, ease: 'expo.out', scrollTrigger: { trigger: this.infoSide.nativeElement, start: 'top 80%' }
-      });
-    }
+    this.gsapCtx = gsap.context(() => {
+      if (this.infoSide) {
+        ScrollTrigger.create({
+          trigger: this.contactSectionRef.nativeElement,
+          start: 'top 88%',
+          once: true,
+          onEnter: () => this.startTyping(fullTitle)
+        });
 
-    if (this.formRef) {
-      gsap.to(this.formRef.nativeElement, {
-        opacity: 1, x: 0, duration: 0.8, ease: 'expo.out', delay: 0.1, scrollTrigger: { trigger: this.formRef.nativeElement, start: 'top 85%' }
-      });
-    }
+        gsap.fromTo(
+          this.infoSide.nativeElement,
+          { opacity: 0, x: isDesktop ? -28 : 0, y: isDesktop ? 0 : 24 },
+          {
+            opacity: 1,
+            x: 0,
+            y: 0,
+            duration: 0.75,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: this.contactSectionRef.nativeElement,
+              start: 'top 88%',
+              once: true
+            }
+          }
+        );
+      }
+
+      if (this.formRef) {
+        gsap.fromTo(
+          this.formRef.nativeElement,
+          { opacity: 0, x: isDesktop ? 28 : 0, y: isDesktop ? 0 : 24 },
+          {
+            opacity: 1,
+            x: 0,
+            y: 0,
+            duration: 0.75,
+            delay: 0.1,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: this.contactSectionRef.nativeElement,
+              start: 'top 88%',
+              once: true
+            }
+          }
+        );
+      }
+    }, this.contactSectionRef.nativeElement);
+
+    requestAnimationFrame(() => ScrollTrigger.refresh());
   }
 
   private startTyping(text: string) {
@@ -394,6 +420,7 @@ export class ContactComponent implements AfterViewInit, OnDestroy {
   }
 
   ngOnDestroy() {
+    this.gsapCtx?.revert();
     if (this.typingInterval) clearInterval(this.typingInterval);
   }
 }

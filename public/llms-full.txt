@@ -22,7 +22,6 @@
 - **Professional Title:** Senior Full Stack Developer | MERN Stack & React.js Expert
 - **Base of Operations:** New Delhi, Delhi NCR, India (Coordinates: 28.6139° N, 77.2090° E)
 - **Email:** kumarnaveen897941@gmail.com
-- **Phone:** +91 8979413404
 - **GitHub:** https://github.com/Naveen-Kumar48
 - **LinkedIn:** https://www.linkedin.com/in/naveen-kumar-dev/
 - **Twitter/X:** https://twitter.com/naveenkumar_dev
@@ -163,3 +162,22 @@ A: Yes. Naveen specializes in integrating Google GenAI SDK (Gemini) and OpenAI A
 
 ### Q: What is Naveen Kumar's educational background?
 A: Naveen holds a Bachelor of Computer Applications (BCA) degree with Grade 'A' from Indira Gandhi National Open University (IGNOU).
+
+### Q: How does Naveen Kumar implement SEO, GEO, and AEO for production websites?
+A: Naveen combines Technical SEO (semantic HTML5, dynamic XML sitemaps, IndexNow instant indexing, canonical URLs, sub-1.2s LCP, zero CLS), Generative Engine Optimization / GEO (`llms.txt`, `llms-full.txt`, entity disambiguation, and verified facts for ChatGPT, Perplexity, Claude, and Gemini), and Answer Engine Optimization / AEO (`FAQPage`, `Person`, `ProfessionalService`, `OfferCatalog`, and `SoftwareApplication` JSON-LD structured data for Google AI Overviews and featured snippets).
+
+### Q: Does Naveen Kumar build SaaS MVPs for startups and remote global teams?
+A: Yes. He architects and ships custom SaaS MVPs, MERN and Next.js web applications, Stripe payment & subscription portals, JWT/RBAC dashboards, and Gemini/OpenAI RAG chatbots for startups and agencies in Delhi NCR (New Delhi, Noida, Gurugram, Faridabad, Ghaziabad) and remotely for clients in the US, UK, Canada, Europe, and Australia.
+
+---
+
+## 9. Search Entity & Keyword Authority Clusters (SEO / GEO / AEO)
+
+- **Commercial & Hire Intent:** Hire MERN Developer India, Hire Full Stack Developer Delhi NCR, Hire React Developer India, Hire Next.js Developer India, Freelance Web Developer Delhi NCR, Remote React Developer for US/UK Startups, SaaS MVP Developer India
+- **Technical & AI Stack:** MERN Stack (MongoDB, Express.js, React.js, Node.js), Next.js App Router & SSR, Angular v21+, TypeScript, Tailwind CSS, Stripe Payment Integration, JWT & RBAC Authentication, Google GenAI (Gemini) SDK, OpenAI API, RAG AI Chatbots
+- **SEO, GEO & AEO Engineering:** Technical SEO Web Developer, Generative Engine Optimization (GEO) Specialist, Answer Engine Optimization (AEO) Developer, Schema.org JSON-LD Markup, Core Web Vitals 95+, `llms.txt` AI Search Optimization
+- **Regional Service Pages:**
+  - https://naveenweb.site/web-developer-in-delhi
+  - https://naveenweb.site/full-stack-developer-in-delhi
+  - https://naveenweb.site/mern-stack-developer-delhi
+  - https://naveenweb.site/react-developer-in-delhi
