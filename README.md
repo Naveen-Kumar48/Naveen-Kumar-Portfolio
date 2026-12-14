@@ -15,7 +15,7 @@ A **production-grade portfolio** showcasing advanced full-stack engineering, com
 - **Design System:** Custom glassmorphism, responsive Tailwind CSS v4, dark/light theme persistence
 - **Privacy & Security:** Complete GDPR cookie consent workflow and hCaptcha integration
 
----
+-------------------
 
 ## 🏛️ COMPONENT ARCHITECTURE & INVENTORY
 
