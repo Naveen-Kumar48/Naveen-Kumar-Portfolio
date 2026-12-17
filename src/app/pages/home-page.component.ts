@@ -11,6 +11,7 @@ import { AcademicActivityComponent } from '../components/academic-activity.compo
 import { FaqComponent } from '../components/faq.component';
 import { NavbarComponent } from '../components/navbar.component';
 import { SeoService } from '../services/seo.service';
+import { PORTFOLIO_KEYWORDS } from '../data/portfolio.data';
 
 @Component({
   selector: 'app-home-page',
@@ -82,81 +83,13 @@ export class HomePageComponent implements OnInit {
   private seo = inject(SeoService);
 
   ngOnInit() {
-    const description = 'Hire Naveen Kumar — a top-rated Full Stack MERN Developer from Delhi NCR, India. Expert in React.js, Next.js, Node.js, MongoDB, TypeScript & AI-integrated SaaS apps. 10+ products built. Available for freelance & full-time roles.';
+    const description = 'Portfolio of Naveen Kumar, Senior Full Stack Developer at Diginature in New Delhi, India. Specializing in MERN Stack, React.js, Next.js, Angular, TypeScript, and AI-integrated web applications.';
 
     this.seo.updateSeo({
-      title: 'Naveen Kumar | MERN Stack Developer for Hire | React & Next.js Expert, Delhi NCR',
+      title: 'Naveen Kumar | Senior Full Stack Developer at Diginature | MERN, React & Next.js',
       description,
       url: 'https://naveenweb.site/',
-      keywords: [
-        // Branded
-        'Naveen Kumar', 'Naveen Kumar MERN', 'Naveen Kumar developer',
-        'Naveen Kumar portfolio', 'Naveen Kumar full stack',
-        // Hire Intent (highest value)
-        'hire MERN developer India', 'hire full stack developer Delhi',
-        'hire React developer India', 'hire Next.js developer India',
-        'MERN stack developer for hire', 'full stack developer for hire India',
-        'React developer for hire India',
-        // Superlative / Competitive
-        'top React developer India', 'best Next.js developer India',
-        'best MERN developer Delhi NCR', 'best full stack developer India',
-        'experienced MERN developer India', 'senior React developer India',
-        // Tech + Location
-        'full stack developer Delhi NCR', 'MERN stack developer Delhi',
-        'React.js developer Delhi India', 'Node.js backend developer India',
-        'MongoDB developer India', 'TypeScript developer India',
-        'Express.js developer India', 'Angular developer India',
-        'JavaScript developer India',
-        // AI / Modern Stack
-        'AI SaaS developer India', 'AI web developer India', 'AI app developer India',
-        'SaaS application developer India', 'web app developer India',
-        'web application developer Delhi',
-        // Freelance
-        'freelance web developer Delhi NCR', 'freelance React developer India',
-        'freelance MERN developer India', 'freelance Next.js developer India',
-        'freelance Node.js developer India',
-        // Junior / Entry
-        'junior full stack developer India', 'junior MERN developer India',
-        'junior developer for hire India',
-        // Portfolio Discovery
-        'full stack web developer India portfolio', 'React developer portfolio India',
-        'MERN developer portfolio India', 'portfolio website developer India',
-        'developer portfolio India', 'GitHub developer India',
-        // Expert Keywords
-        'React.js expert India', 'Next.js expert India',
-        'Node.js expert India', 'MongoDB expert India',
-        // Brand + Domain
-        'Naveen Kumar naveenweb.site', 'naveenweb site developer', 'naveenweb portfolio',
-        // NCR Cities
-        'React developer Noida', 'React developer Gurgaon',
-        'full stack developer Noida', 'full stack developer Gurgaon',
-        // Startup / Remote
-        'web developer for startup India', 'web developer for agency India',
-        'remote developer India', 'open to work developer India',
-        'available for hire web developer India',
-        // Project Types
-        'MERN stack web app India', 'e-commerce developer India',
-        'SaaS platform developer India', 'REST API developer India',
-        'backend developer India', 'frontend developer India',
-        // SEO, GEO & AEO Specialization
-        'GEO optimization developer India', 'Generative Engine Optimization specialist',
-        'AEO Answer Engine Optimization developer', 'technical SEO web developer Delhi NCR',
-        'Core Web Vitals optimization expert', 'Schema.org JSON-LD developer',
-        'Next.js SEO specialist India', 'AI search optimization developer',
-        // High-Intent SaaS, MVP & AI Integration
-        'MVP developer for startups India', 'custom SaaS MVP developer',
-        'Stripe payment integration developer', 'JWT RBAC authentication developer',
-        'AI chatbot developer India', 'RAG AI application developer',
-        'Gemini API developer India', 'ChatGPT API integration developer',
-        'admin dashboard developer React',
-        // Expanded Delhi NCR & Global Remote
-        'web developer Faridabad', 'web developer Ghaziabad',
-        'web developer Greater Noida', 'React developer Gurugram',
-        'MERN developer Noida', 'MERN developer Gurugram',
-        'full stack developer Faridabad', 'remote React developer for US startups',
-        'remote MERN developer for UK startups', 'hire Indian full stack developer remote',
-        'contract full stack engineer India', 'dedicated Next.js developer India'
-      ].join(', ')
+      keywords: PORTFOLIO_KEYWORDS.join(', ')
     });
 
     this.seo.setSchema({
@@ -167,7 +100,11 @@ export class HomePageComponent implements OnInit {
           '@id': 'https://naveenweb.site/#person',
           'name': 'Naveen Kumar',
           'url': 'https://naveenweb.site/',
-          'jobTitle': 'Full Stack MERN Developer | React.js, Next.js & AI Integration Expert',
+          'jobTitle': 'Senior Full Stack Developer at Diginature | MERN, React.js, Next.js & AI Integration',
+          'worksFor': {
+            '@type': 'Organization',
+            'name': 'Diginature'
+          },
           'image': 'https://naveenweb.site/og-image.png',
           'description': description,
           'email': 'kumarnaveen897941@gmail.com',
@@ -183,16 +120,14 @@ export class HomePageComponent implements OnInit {
           ],
           'knowsAbout': [
             'React.js', 'Next.js', 'Node.js', 'MERN Stack', 'Angular',
-            'TypeScript', 'JavaScript', 'SEO', 'Web Performance', 'Lead Generation',
+            'TypeScript', 'JavaScript', 'Technical SEO', 'Web Performance',
             'MongoDB', 'Express.js', 'REST API', 'AI Integration', 'SaaS Development',
-            'Tailwind CSS', 'Redux Toolkit', 'MySQL', 'Freelance Web Development',
-            'Hire Full Stack Developer India', 'React Developer Delhi NCR',
-            'Next.js Developer India', 'AI Web Developer India',
-            'MERN Stack Developer Delhi', 'Web Application Development',
-            'Web Developer in Delhi', 'Hire MERN Developer India', 'Custom Web Development',
-            'GraphQL API', 'Gemini API Integration', 'OpenAI API Integration', 'SEO Friendly Web Apps',
-            'Generative Engine Optimization (GEO)', 'Answer Engine Optimization (AEO)', 'Technical SEO',
-            'Core Web Vitals Optimization', 'Schema.org JSON-LD', 'WebMCP', 'SaaS MVP Development',
+            'Tailwind CSS', 'Redux Toolkit', 'MySQL', 'GSAP', 'WebGL',
+            'Full Stack Developer Delhi NCR', 'React Developer Delhi NCR',
+            'Next.js Developer India', 'MERN Stack Developer Delhi', 'Web Application Development',
+            'Google GenAI (Gemini) SDK', 'OpenAI API Integration', 'SEO Friendly Web Apps',
+            'Generative Engine Optimization (GEO)', 'Answer Engine Optimization (AEO)',
+            'Core Web Vitals Optimization', 'Schema.org JSON-LD', 'WebMCP',
             'Stripe Payment Integration', 'JWT Authentication', 'Role-Based Access Control (RBAC)',
             'RAG AI Systems', 'AI Chatbot Development', 'Next.js App Router', 'Server-Side Rendering (SSR)'
           ]

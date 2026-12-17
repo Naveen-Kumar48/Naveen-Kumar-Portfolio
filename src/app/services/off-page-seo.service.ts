@@ -60,10 +60,10 @@ export class OffPageSeoService {
       'name': 'Naveen Kumar',
       'url': 'https://naveenweb.site',
       'image': 'https://naveenweb.site/og-image.png',
-      'jobTitle': 'Full Stack Developer',
+      'jobTitle': 'Senior Full Stack Developer',
       'worksFor': {
         '@type': 'Organization',
-        'name': 'Freelance',
+        'name': 'Diginature',
         'url': 'https://naveenweb.site'
       },
       'sameAs': [
@@ -80,12 +80,20 @@ export class OffPageSeoService {
       },
       'knowsAbout': [
         'Full Stack Development',
-        'React.js',
-        'Node.js',
         'MERN Stack',
+        'React.js',
         'Next.js',
+        'Angular',
+        'TypeScript',
+        'Node.js',
+        'Express.js',
+        'MongoDB',
+        'Tailwind CSS',
         'AI Integration',
-        'Web Development'
+        'Google GenAI (Gemini) SDK',
+        'Technical SEO',
+        'Generative Engine Optimization (GEO)',
+        'Answer Engine Optimization (AEO)'
       ]
     };
 
@@ -99,10 +107,10 @@ export class OffPageSeoService {
     const schema = {
       '@context': 'https://schema.org',
       '@type': 'Organization',
-      'name': 'Naveen Kumar - Full Stack Developer',
+      'name': 'Naveen Kumar - Senior Full Stack Developer',
       'url': 'https://naveenweb.site',
       'logo': 'https://naveenweb.site/logo.png',
-      'description': 'Professional Full Stack Developer specializing in MERN Stack and React.js',
+      'description': 'Senior Full Stack Developer at Diginature specializing in MERN Stack, React.js, Next.js, Angular, and AI-integrated web applications.',
       'sameAs': [
         'https://github.com/Naveen-Kumar48',
         'https://www.linkedin.com/in/naveen-kumar-dev/',

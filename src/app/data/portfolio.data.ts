@@ -1,5 +1,80 @@
 import { Project, Skill, Experience, AcademicActivity } from '../models/portfolio.models';
 
+export const PORTFOLIO_KEYWORDS: string[] = [
+  // Brand & Current Role
+  'Naveen Kumar',
+  'Naveen Kumar developer',
+  'Naveen Kumar portfolio',
+  'Naveen Kumar MERN',
+  'Naveen Kumar full stack developer',
+  'Naveen Kumar Diginature',
+  'Senior Full Stack Developer Diginature',
+  'Naveen Kumar Delhi NCR',
+  'naveenweb.site',
+  'naveenweb portfolio',
+
+  // Core Stack & Engineering
+  'Senior Full Stack Developer India',
+  'MERN Stack Developer India',
+  'Full Stack Developer Delhi NCR',
+  'React.js Developer India',
+  'Next.js Developer India',
+  'Next.js App Router SSR Developer',
+  'Angular Developer India',
+  'Angular 21 Developer',
+  'Node.js Backend Developer India',
+  'Express.js Developer India',
+  'MongoDB Mongoose Developer',
+  'TypeScript Developer India',
+  'JavaScript ES6+ Developer',
+  'Tailwind CSS Developer India',
+  'Redux Toolkit Developer',
+  'RESTful API Architect India',
+  'MySQL Database Developer',
+
+  // AI, Interactive UI & Modern Web
+  'AI Integrated Web Developer India',
+  'Google GenAI Gemini SDK Developer',
+  'OpenAI API Integration Developer',
+  'RAG AI Application Developer',
+  'AI Chatbot Developer India',
+  'GSAP Animation Developer',
+  'WebGL Interactive Portfolio Developer',
+  'Stripe Payment Integration Developer',
+  'JWT RBAC Authentication Developer',
+
+  // Portfolio Projects & Discovery
+  'Full Stack Developer Portfolio India',
+  'React Developer Portfolio India',
+  'MERN Developer Portfolio India',
+  'FlashMind AI Learning Assistant',
+  'ThinkGPT Multi-Modal AI Platform',
+  'ProLink-Connect Next.js',
+  'GitHub Naveen-Kumar48',
+
+  // SEO, GEO & AEO Specialization
+  'Technical SEO Web Developer India',
+  'Generative Engine Optimization (GEO)',
+  'Answer Engine Optimization (AEO)',
+  'Schema.org JSON-LD Developer',
+  'Core Web Vitals 95+ Optimization',
+  'WebMCP Developer',
+
+  // Regional & Delhi NCR
+  'Web Developer in Delhi',
+  'Full Stack Developer in Delhi',
+  'MERN Stack Developer Delhi',
+  'React Developer in Delhi',
+  'Software Engineer Delhi NCR',
+  'Full Stack Developer Noida',
+  'Full Stack Developer Gurugram',
+  'React Developer Noida',
+  'React Developer Gurgaon',
+  'Web Developer Faridabad',
+  'Web Developer Ghaziabad',
+  'Web Developer Greater Noida'
+];
+
 export const PROJECTS: Project[] = [
   {
     id: 1,

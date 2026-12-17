@@ -61,8 +61,8 @@ export class App implements OnInit, AfterViewInit {
   private initOffPageSeo() {
     // Initialize off-page SEO optimization
     this.offPageSeo.optimizeOffPageSeo({
-      title: 'Naveen Kumar | Full Stack Developer — React, Next.js, MERN',
-      description: 'Full Stack Developer in New Delhi, India. Expert in MERN Stack, React.js, Next.js, Node.js & AI integration.',
+      title: 'Naveen Kumar | Senior Full Stack Developer at Diginature — MERN, React & Next.js',
+      description: 'Senior Full Stack Developer at Diginature in New Delhi, India. Specializing in MERN Stack, React.js, Next.js, Angular, TypeScript & AI integration.',
       url: 'https://naveenweb.site',
       image: 'https://naveenweb.site/og-image.png',
       author: 'Naveen Kumar'
