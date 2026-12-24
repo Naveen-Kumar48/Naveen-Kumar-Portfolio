@@ -127,7 +127,7 @@ cd e2e-playwright
 npm run test
 ```
 
----
+-------------------
 
 ## 🚀 LIVE DEPLOYMENT
 
